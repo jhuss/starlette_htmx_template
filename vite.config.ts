@@ -1,8 +1,9 @@
 import fs from "node:fs";
+import path from "node:path";
 import toml from "toml";
 import { defineConfig } from "vite";
 
-const root_dir = "./";
+const root_dir = path.resolve(__dirname);
 const src_dir = `${root_dir}/src`;
 const static_dir = `${root_dir}/static`;
 const configPath = `${root_dir}/config.toml`;

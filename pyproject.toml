@@ -37,11 +37,11 @@ source-root = "."
 script = "server.main:run"
 
 [tool.poe.tasks.dev_serve]
-env = { DEVELOP = "1" }
+env = { DEVELOP = "true" }
 script = "server.main:run"
 
 [tool.poe.tasks.vite_serve]
-env = { DEVELOP = "1" }
+env = { DEVELOP = "true" }
 cmd = "pnpx vite"
 
 [tool.poe.tasks]
