@@ -22,6 +22,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "basedpyright>=1.37.4",
     "poethepoet>=0.40.0",
 ]
 
@@ -49,6 +50,12 @@ build = "pnpm run build"
 dev.parallel = ["vite_serve", "dev_serve"]
 dev.ignore_fail = true
 
-[tool.pyright]
+[tool.basedpyright]
+pythonVersion = "3.14"
+exclude = [".venv", "node_modules", "src/client"]
 reportAny = "none"
 reportExplicitAny = "none"
+reportUnusedVariable = true
+reportPrivateImportUsage = "error"
+reportPrivateLocalImportUsage = "error"
+reportMissingTypeStubs = true
