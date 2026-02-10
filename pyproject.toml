@@ -1,0 +1,54 @@
+[project]
+name = "starlette-htmx-typescript"
+version = "0.0.1"
+description = "Template for building web applications using Starlette, HTMX, and TypeScript."
+authors = [
+    {name = "Jesus Jerez", email = "dev@jerez.link"},
+]
+license = "MIT"
+classifiers = ["Private :: Do Not Upload"]
+readme = "README.md"
+requires-python = ">=3.14"
+
+dependencies = [
+    "starlette==0.32.0",
+    "uvicorn==0.23.2",
+    "jinja2==3.1.2",
+    "python-dotenv==1.0.0",
+    "watchdog==3.0.0",
+    "tomli==2.4.0",
+    "rich==14.3.2",
+]
+
+[dependency-groups]
+dev = [
+    "poethepoet>=0.40.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.28,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "server"
+source-root = "."
+
+[tool.poe.tasks.serve]
+script = "server.main:run"
+
+[tool.poe.tasks.dev_serve]
+env = { DEVELOP = "1" }
+script = "server.main:run"
+
+[tool.poe.tasks.vite_serve]
+env = { DEVELOP = "1" }
+cmd = "pnpx vite"
+
+[tool.poe.tasks]
+build = "pnpm run build"
+dev.parallel = ["vite_serve", "dev_serve"]
+dev.ignore_fail = true
+
+[tool.pyright]
+reportAny = "none"
+reportExplicitAny = "none"

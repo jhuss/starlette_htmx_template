@@ -1,0 +1,9 @@
+[server]
+host = "0.0.0.0"
+port = 8000
+workers = 4
+
+[vite]
+host = "0.0.0.0"
+port = 5173
+domain = "localhost"

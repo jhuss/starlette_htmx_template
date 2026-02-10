@@ -1,0 +1,22 @@
+{
+  "name": "starlette-htmx-typescript",
+  "version": "0.0.1",
+  "description": "Template for building web applications using Starlette, HTMX, and TypeScript.",
+  "main": "index.js",
+  "scripts": {
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "Jesus Jerez <dev@jerez.link>",
+  "license": "MIT",
+  "type": "commonjs",
+  "devDependencies": {
+    "@types/node": "25.1.0",
+    "toml": "3.0.0",
+    "typescript": "5.9.3",
+    "vite": "7.3.1"
+  },
+  "dependencies": {
+    "htmx.org": "2.0.8"
+  }
+}

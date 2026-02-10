@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Starlette + HTMX</title>
+    {% if debug and VITE_SERVER_DOMAIN and VITE_SERVER_PORT %}
+    <script
+      type="module"
+      src="http://{{ VITE_SERVER_DOMAIN }}:{{ VITE_SERVER_PORT }}/@vite/client"
+      crossorigin
+    ></script>
+    <script
+      type="module"
+      src="http://{{ VITE_SERVER_DOMAIN }}:{{ VITE_SERVER_PORT }}/client/main.ts"
+      crossorigin
+    ></script>
+    {% else %}
+    <script type="module" src="{{ asset('client/main.ts') }}"></script>
+    {% endif %}
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+
+    <hr />
+
+    <h3>Leyends:</h3>
+    <button hx-get="/leyend" hx-target="#leyend-list" hx-swap="beforeend">
+      Get Leyend
+    </button>
+
+    <ul id="leyend-list"></ul>
+  </body>
+</html>
